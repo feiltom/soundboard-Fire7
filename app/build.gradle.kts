@@ -13,8 +13,8 @@ android {
         applicationId = "fr.tablette.soundboard"
         minSdk = 22          // Fire OS 5 = Android 5.1
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 
     // Clé fixe versionnée dans le projet : chaque build est signé pareil,

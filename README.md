@@ -13,6 +13,7 @@ Une soundboard native, légère et hors ligne, pensée pour la **tablette Amazon
 - **Appui long sur une tuile** : Déplacer (glisser-déposer pour réordonner), Renommer, Changer de catégorie, Supprimer.
 - **Import** de fichiers mp3, ogg, wav et m4a, copiés dans le stockage interne de l'app.
 - **Réglages** : sons simultanés ou un seul à la fois, thème sombre ou clair.
+- **Niveau de batterie** dans la barre du bas (la barre d'état est masquée en plein écran) : éclair en charge, rouge sous 15 %.
 - **Plein écran immersif**, écran maintenu allumé, paysage verrouillé, pause automatique en arrière-plan et gestion du focus audio.
 - **Aucun réseau, aucune pub, aucun suivi**, aucun Google Play Services.
 

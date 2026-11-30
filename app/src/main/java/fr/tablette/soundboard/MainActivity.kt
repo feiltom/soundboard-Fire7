@@ -3,10 +3,14 @@ package fr.tablette.soundboard
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.Color
 import android.graphics.Typeface
 import android.net.Uri
+import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
 import android.text.InputFilter
@@ -50,6 +54,14 @@ class MainActivity : Activity(), AudioEngine.Listener {
     private lateinit var statusDot: View
     private lateinit var statusText: TextView
     private lateinit var masterPct: TextView
+    private lateinit var batteryIcon: BatteryView
+    private lateinit var batteryText: TextView
+    private lateinit var batteryBox: View
+
+    // ACTION_BATTERY_CHANGED est une diffusion système protégée : pas besoin de drapeau d'export.
+    private val batteryReceiver = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) = showBattery(i)
+    }
 
     private lateinit var tabsScroll: View
     private lateinit var itemTouchHelper: ItemTouchHelper
@@ -94,6 +106,8 @@ class MainActivity : Activity(), AudioEngine.Listener {
         super.onStart()
         engine.addListener(this)
         engine.resumeFromBackground()
+        // Diffusion « collante » : renvoie tout de suite l'état courant, puis chaque changement.
+        registerReceiver(batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.let(::showBattery)
         onPlaybackChanged()
     }
 
@@ -105,6 +119,7 @@ class MainActivity : Activity(), AudioEngine.Listener {
     override fun onStop() {
         engine.pauseForBackground()
         engine.removeListener(this)
+        unregisterReceiver(batteryReceiver)
         grid.removeCallbacks(progressTick)
         tickerOn = false
         super.onStop()
@@ -453,6 +468,10 @@ class MainActivity : Activity(), AudioEngine.Listener {
         statusDot = findViewById(R.id.statusDot)
         statusText = findViewById(R.id.statusText)
         statusText.typeface = Fonts.regular
+        batteryBox = findViewById(R.id.battery)
+        batteryIcon = findViewById(R.id.batteryIcon)
+        batteryText = findViewById(R.id.batteryText)
+        batteryText.typeface = Fonts.medium
 
         val add = findViewById<View>(R.id.addSound)
         add.setBackgroundKeepPadding(pill(this, p.accent, Color.TRANSPARENT, withAlpha(p.onAccent, 0x33)))
@@ -464,6 +483,26 @@ class MainActivity : Activity(), AudioEngine.Listener {
             setColorFilter(p.text)
             setOnClickListener { showSettings() }
         }
+    }
+
+    private fun showBattery(i: Intent) {
+        val level = i.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        val scale = i.getIntExtra(BatteryManager.EXTRA_SCALE, 100)
+        if (level < 0 || scale <= 0) { batteryBox.setVisible(false); return }
+        val pct = (level * 100 / scale).coerceIn(0, 100)
+        val charging = i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
+        val p = palette
+        val low = pct <= 15 && !charging
+        val fillColor = when {
+            low -> LOW_BATTERY
+            charging -> p.accent
+            else -> p.text
+        }
+        batteryIcon.setState(pct, charging, withAlpha(p.textSecondary, 0xCC), fillColor, p.bar)
+        batteryText.text = percent(pct)
+        batteryText.setTextColor(if (low) LOW_BATTERY else p.textSecondary)
+        batteryBox.contentDescription = "Batterie ${pct} %" + if (charging) ", en charge" else ""
+        batteryBox.setVisible(true)
     }
 
     // ---- Ajout de sons ---------------------------------------------------
@@ -719,6 +758,7 @@ class MainActivity : Activity(), AudioEngine.Listener {
 
     companion object {
         private const val REQ_PICK = 42
+        private const val LOW_BATTERY = 0xFFF2555A.toInt()
         private const val TAB_ALL = "__all__"
     }
 }
