@@ -1,0 +1,11 @@
+# Les scripts exécutés dans le conteneur Linux doivent garder des fins de ligne LF,
+# même si le dépôt est cloné sous Windows.
+gradlew text eol=lf
+*.sh text eol=lf
+*.kts text eol=lf
+gradlew.bat text eol=crlf
+*.ps1 text eol=crlf
+*.jar binary
+*.keystore binary
+*.ttf binary
+*.png binary

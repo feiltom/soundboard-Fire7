@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Soundboard.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="sbBackground">@color/dark_bg</item>
+        <item name="sbTile">@color/dark_tile</item>
+        <item name="sbTileBorder">@color/dark_tile_border</item>
+        <item name="sbChip">@color/dark_chip</item>
+        <item name="sbBar">@color/dark_bar</item>
+        <item name="sbLine">@color/dark_line</item>
+        <item name="sbText">@color/dark_text</item>
+        <item name="sbTextSecondary">@color/dark_text2</item>
+        <item name="sbAccent">@color/accent</item>
+        <item name="sbOnAccent">@color/on_accent</item>
+        <item name="sbTabActiveBg">@color/dark_text</item>
+        <item name="sbTabActiveText">@color/dark_bg</item>
+
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorPrimary">@color/dark_bar</item>
+        <item name="android:colorPrimaryDark">@color/dark_bg</item>
+        <item name="android:colorBackground">@color/dark_bg</item>
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">@color/dark_text2</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_bg</item>
+        <item name="android:alertDialogTheme">@style/Dialog.Soundboard.Dark</item>
+        <item name="android:popupMenuStyle">@style/Popup.Soundboard.Dark</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <style name="Theme.Soundboard.Light" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="sbBackground">@color/light_bg</item>
+        <item name="sbTile">@color/light_tile</item>
+        <item name="sbTileBorder">@color/light_tile_border</item>
+        <item name="sbChip">@color/light_chip</item>
+        <item name="sbBar">@color/light_bar</item>
+        <item name="sbLine">@color/light_line</item>
+        <item name="sbText">@color/light_text</item>
+        <item name="sbTextSecondary">@color/light_text2</item>
+        <item name="sbAccent">@color/accent</item>
+        <item name="sbOnAccent">@color/on_accent</item>
+        <item name="sbTabActiveBg">@color/light_text</item>
+        <item name="sbTabActiveText">@color/light_bg</item>
+
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorPrimary">@color/light_bar</item>
+        <item name="android:colorPrimaryDark">@color/light_bg</item>
+        <item name="android:colorBackground">@color/light_bg</item>
+        <item name="android:windowBackground">@color/light_bg</item>
+        <item name="android:textColorPrimary">@color/light_text</item>
+        <item name="android:textColorSecondary">@color/light_text2</item>
+        <item name="android:statusBarColor">@color/light_bg</item>
+        <item name="android:navigationBarColor">@color/light_bg</item>
+        <item name="android:alertDialogTheme">@style/Dialog.Soundboard.Light</item>
+        <item name="android:popupMenuStyle">@style/Popup.Soundboard.Light</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <style name="Dialog.Soundboard.Dark" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorBackground">@color/dark_tile</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">@color/dark_text2</item>
+    </style>
+
+    <style name="Dialog.Soundboard.Light" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorBackground">@color/light_tile</item>
+        <item name="android:textColorPrimary">@color/light_text</item>
+        <item name="android:textColorSecondary">@color/light_text2</item>
+    </style>
+
+    <style name="Popup.Soundboard.Dark" parent="android:Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/popup_bg_dark</item>
+    </style>
+
+    <style name="Popup.Soundboard.Light" parent="android:Widget.Material.Light.PopupMenu">
+        <item name="android:popupBackground">@drawable/popup_bg_light</item>
+    </style>
+</resources>

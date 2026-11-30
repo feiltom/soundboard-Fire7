@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="sbBackground" format="color" />
+    <attr name="sbTile" format="color" />
+    <attr name="sbTileBorder" format="color" />
+    <attr name="sbChip" format="color" />
+    <attr name="sbBar" format="color" />
+    <attr name="sbLine" format="color" />
+    <attr name="sbText" format="color" />
+    <attr name="sbTextSecondary" format="color" />
+    <attr name="sbAccent" format="color" />
+    <attr name="sbOnAccent" format="color" />
+    <attr name="sbTabActiveBg" format="color" />
+    <attr name="sbTabActiveText" format="color" />
+</resources>

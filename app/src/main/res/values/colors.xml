@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème sombre (par défaut) -->
+    <color name="dark_bg">#14161B</color>
+    <color name="dark_tile">#1F232A</color>
+    <color name="dark_tile_border">#2C313B</color>
+    <color name="dark_chip">#2C313B</color>
+    <color name="dark_bar">#181B21</color>
+    <color name="dark_line">#2A2E37</color>
+    <color name="dark_text">#F2F3F5</color>
+    <color name="dark_text2">#A3A8B3</color>
+
+    <!-- Thème clair -->
+    <color name="light_bg">#F4F5F7</color>
+    <color name="light_tile">#FFFFFF</color>
+    <color name="light_tile_border">#DCDFE5</color>
+    <color name="light_chip">#ECEEF2</color>
+    <color name="light_bar">#FFFFFF</color>
+    <color name="light_line">#DCDFE5</color>
+    <color name="light_text">#14161B</color>
+    <color name="light_text2">#545B68</color>
+
+    <!-- Communs -->
+    <color name="accent">#FF8A3D</color>
+    <color name="on_accent">#14161B</color>
+</resources>
